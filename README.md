@@ -1,4 +1,4 @@
-﻿# 💜 Mera Hisaab
+# 💜 Mera Hisaab
 ### *Har Rupaye Da Hisaab*
 
 A fully **offline-capable**, **mobile-first** personal finance web app — track your cash, GPay balance, expenses, income, loans, budgets, and savings goals, all stored locally right on your device.
@@ -7,16 +7,29 @@ A fully **offline-capable**, **mobile-first** personal finance web app — track
 
 ## ✨ Features
 
+### 🌓 Light/Dark Theme Toggle
+- Animated, persisted, FOUC-free theme switcher
+- Styled top bar header shared across all views
+
 ### 🏠 Dashboard
 - Displays total available balance (Cash + GPay) at a glance
 - Shows monthly **income received**, **spent**, **savings rate**, and **emergency fund**
+- Interactive **Monthly Trend SVG bar chart** visualizing the last 6 months of cash inflows/outflows
 - Highlights your **top expense category** with an emoji badge
 - Interactive **SVG donut chart** breaking down spending by category with a live legend
 - Recent transactions list with filters
+- Quick-launch **Balance Sheet modal**
+
+### 📊 Balance Sheet Ledger
+- **Reverse-engineered opening balances**: Reconstructs your starting balance by replaying transaction history backwards against current wallet states.
+- **Dual running balances**: Replays transactions forward in chronological order, providing a row-by-row running balance for both Cash and GPay.
+- **Rich filters & sorting**: Slice data by date range, transaction type (income/expense/transfer), and wallet, plus toggle sort order.
+- **CSV Export**: Instantly export the full ledger with all running balances to a standard CSV file.
 
 ### 💸 Transactions
 - Log **expenses** and **income** across multiple categories
 - Record **transfers** between Cash and GPay wallets
+- **Date Range filters** (Today / Week / Month / All) to quickly filter transactions
 - Filter and search through transaction history
 - Each transaction captures amount, category, note, wallet, and date
 
@@ -39,6 +52,7 @@ A fully **offline-capable**, **mobile-first** personal finance web app — track
 - One-tap settle to close an entry and reverse the balance
 
 ### ⚙️ Settings
+- **Light/Dark theme select**
 - **Change PIN** — update your 4-digit unlock code at any time
 - **Export Backup** — download all data (user, transactions, goals, loans) as a JSON file
 - **Reset App** — wipe all local data and start fresh
@@ -74,6 +88,8 @@ mera hisab/
 └── js/
     ├── app.js              # Entry: auth flow & user registration
     ├── auth.js             # Auth helpers
+    ├── theme.js            # Theme toggle management & global top bar
+    ├── balancesheet.js     # Balance sheet modal logic & CSV export
     ├── dashboard.js        # Dashboard rendering & SVG donut chart
     ├── transactions.js     # Expense / income / transfer logic
     ├── analytics.js        # Category totals aggregation

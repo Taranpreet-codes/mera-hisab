@@ -35,7 +35,7 @@ function verifyPin() {
 function showSetupScreen() {
     app.innerHTML = `
         <div class="setup-container">
-            <h1>Mera Hisaab</h1>
+            <h1>Hisaab</h1>
             <p>Har Rupaye Da Hisaab</p>
             <input id="name" placeholder="Your Name" />
             <input id="email" placeholder="Email" />
