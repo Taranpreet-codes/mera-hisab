@@ -5,18 +5,13 @@
 
 /* ---- State ------------------------------------------------- */
 let bsState = {
-    dateRange: 'all',   // 'month' | '3month' | 'year' | 'all'
+    dateRange: 'all',   
     txType: 'all',      // 'all' | 'income' | 'expense'
     wallet: 'all',      // 'all' | 'Cash' | 'GPay'
     sortAsc: false      // false = newest first
 };
 
-/* ---- Helpers ----------------------------------------------- */
 
-/**
- * Compute original opening balances by reverse-replaying all transactions
- * from the current user.cash / user.gpay state.
- */
 function bsGetOpeningBalances() {
     const user = JSON.parse(localStorage.getItem('meraHisaabUser'));
     const transactions = getTransactions(); // oldest-first array
@@ -44,10 +39,7 @@ function bsGetOpeningBalances() {
     return { openingCash: cashBal, openingGPay: gpayBal };
 }
 
-/**
- * Attach _cashBal and _gpayBal snapshots to each transaction (oldest-first).
- * Returns enriched array; caller should reverse for display.
- */
+
 function bsComputeRunningBalances(transactions) {
     const { openingCash, openingGPay } = bsGetOpeningBalances();
     let cashBal = openingCash;
@@ -390,7 +382,6 @@ function bsRender() {
     `;
 }
 
-/* ---- Public API -------------------------------------------- */
 
 window.showBalanceSheet = function () {
     // Reset state
